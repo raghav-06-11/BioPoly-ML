@@ -107,7 +107,7 @@ const PredictionInterface = () => {
                 <div className="space-y-2">
                   <Label htmlFor="microbialStrain">Microbial Strain *</Label>
                   <Select value={formData.microbialStrain} onValueChange={(value) => handleInputChange('microbialStrain', value)}>
-                    <SelectTrigger>
+                    <SelectTrigger data-testid="strain-select">
                       <SelectValue placeholder="Select strain" />
                     </SelectTrigger>
                     <SelectContent>
