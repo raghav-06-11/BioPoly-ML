@@ -42,6 +42,6 @@ async def close_mongo_connection():
 async def get_database():
     """Get database instance for dependency injection"""
     global database
-    if not database:
+    if database is None:
         await connect_to_mongo()
     return database
