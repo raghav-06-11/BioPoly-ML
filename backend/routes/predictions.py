@@ -6,15 +6,15 @@ from typing import List, Dict, Any, Optional
 import logging
 from datetime import datetime
 
-from ..models.prediction_models import (
+from models.prediction_models import (
     PredictionInput, 
     PredictionResponse, 
     PredictionRecord,
     PredictionListResponse,
     ErrorResponse
 )
-from ..services.ml_predictor import biopolymer_predictor
-from ..database import get_database
+from services.ml_predictor import biopolymer_predictor
+from database import get_database
 
 logger = logging.getLogger(__name__)
 
