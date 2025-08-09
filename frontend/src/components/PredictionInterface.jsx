@@ -19,7 +19,7 @@ import {
   Activity,
   BarChart3
 } from 'lucide-react';
-import { mockPredictionData } from '../data/mockData';
+import axios from 'axios';
 
 const PredictionInterface = () => {
   const { toast } = useToast();
