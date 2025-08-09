@@ -54,7 +54,7 @@ const PredictionInterface = () => {
     
     try {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-      const response = await axios.post(`${BACKEND_URL}/api/predictions`, formData);
+      const response = await axios.post(`${BACKEND_URL}/api/predictions/`, formData);
       
       const results = response.data.results;
       setPredictionResults(results);
