@@ -91,7 +91,7 @@ const PredictionInterface = () => {
                 <div className="space-y-2">
                   <Label htmlFor="feedstockType">Feedstock Type *</Label>
                   <Select value={formData.feedstockType} onValueChange={(value) => handleInputChange('feedstockType', value)}>
-                    <SelectTrigger>
+                    <SelectTrigger data-testid="feedstock-select">
                       <SelectValue placeholder="Select feedstock" />
                     </SelectTrigger>
                     <SelectContent>
