@@ -52,17 +52,33 @@ const PredictionInterface = () => {
 
     setIsLoading(true);
     
-    // Simulate API call with mock data
-    setTimeout(() => {
-      const results = mockPredictionData.generatePrediction(formData);
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await axios.post(`${BACKEND_URL}/api/predictions`, formData);
+      
+      const results = response.data.results;
       setPredictionResults(results);
-      setIsLoading(false);
       
       toast({
         title: "Prediction Complete",
         description: "Your biopolymer optimization results are ready!",
       });
-    }, 3000);
+    } catch (error) {
+      console.error('Prediction error:', error);
+      
+      let errorMessage = "Failed to generate prediction. Please try again.";
+      if (error.response?.data?.detail) {
+        errorMessage = error.response.data.detail;
+      }
+      
+      toast({
+        title: "Prediction Failed",
+        description: errorMessage,
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
